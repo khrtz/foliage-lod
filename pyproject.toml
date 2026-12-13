@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "foliage-lod"
+version = "0.1.0"
+description = "Seeded procedural foliage meshes with hard LOD budgets and vertex wind weights."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "khrtz" }]
+keywords = ["3d","procedural-generation","mesh","lod","python"]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.urls]
+Repository = "https://github.com/khrtz/foliage-lod"
+Issues = "https://github.com/khrtz/foliage-lod/issues"
+Releases = "https://github.com/khrtz/foliage-lod/releases"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/examples", "/tests", "/docs", "/README.md", "/README.en.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
